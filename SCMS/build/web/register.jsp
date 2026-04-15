@@ -27,7 +27,7 @@
     </a>
 
     <h1 class="title md">REGISTER AN ACCOUNT</h1>
-    <p class="sub">Fill in the details exactly as they appear on your enrollment records.</p>
+    <p class="sub">Create your account by filling in the required information.</p>
 
     <div class="role-lbl">ROLE:</div>
 
@@ -51,7 +51,7 @@
         </button>
     </div>
 
-    <form action="RegisterServlet" method="post">
+    <form action="RegisterServlet" method="post" onsubmit="return validateForm()">
 
         <!-- Hidden role -->
         <input type="hidden" name="role" id="selectedRole" value="student">
@@ -63,22 +63,22 @@
                 <div class="f">
                     <label class="lbl">LAST NAME *</label>
                     <div class="iw no-icon">
-                        <input type="text" name="last_name" required>
+                        <input type="text" name="last_name" id="student_last_name" required>
                     </div>
                 </div>
 
                 <div class="f">
                     <label class="lbl">FIRST NAME *</label>
                     <div class="iw no-icon">
-                        <input type="text" name="first_name" required>
+                        <input type="text" name="first_name" id="student_first_name" required>
                     </div>
                 </div>
 
                 <div class="f">
                     <label class="lbl">CAMPUS *</label>
                     <div class="iw no-icon">
-                        <select name="campus" required>
-                            <option value="">Select</option>
+                        <select name="campus" id="student_campus" required>
+                            <option value="">Select Campus</option>
                             <option value="MNL">Manila</option>
                             <option value="QC">Quezon City</option>
                         </select>
@@ -88,26 +88,34 @@
                 <div class="f">
                     <label class="lbl">STUDENT ID *</label>
                     <div class="iw no-icon">
-                        <input type="text" name="school_id" required>
+                        <input type="text" name="school_id" id="student_id" required>
                     </div>
                 </div>
 
                 <div class="f">
                     <label class="lbl">SCHOOL EMAIL *</label>
                     <div class="iw no-icon">
-                        <input type="email" name="email" required>
+                        <input type="email" name="email" id="student_email" required>
                     </div>
                 </div>
 
                 <div class="f">
                     <label class="lbl">PROGRAM *</label>
                     <div class="iw no-icon">
-                        <select name="program">
+                        <select name="program" id="student_program" required>
                             <option value="">Select Program</option>
-                            <option>BSIT</option>
-                            <option>BSCS</option>
-                            <option>BSCE</option>
+                            <option value="BSIT">BS Information Technology</option>
+                            <option value="BSCS">BS Computer Science</option>
+                            <option value="BSCE">BS Civil Engineering</option>
                         </select>
+                    </div>
+                </div>
+
+                <div class="f">
+                    <label class="lbl">PASSWORD *</label>
+                    <div class="iw">
+                        <i class="fa-solid fa-lock ico"></i>
+                        <input type="password" name="password" id="student_password" required placeholder="Enter your password">
                     </div>
                 </div>
 
@@ -121,22 +129,22 @@
                 <div class="f">
                     <label class="lbl">LAST NAME *</label>
                     <div class="iw no-icon">
-                        <input type="text" name="last_name">
+                        <input type="text" name="last_name" id="manager_last_name">
                     </div>
                 </div>
 
                 <div class="f">
                     <label class="lbl">FIRST NAME *</label>
                     <div class="iw no-icon">
-                        <input type="text" name="first_name">
+                        <input type="text" name="first_name" id="manager_first_name">
                     </div>
                 </div>
 
                 <div class="f">
                     <label class="lbl">CAMPUS *</label>
                     <div class="iw no-icon">
-                        <select name="campus">
-                            <option value="">Select</option>
+                        <select name="campus" id="manager_campus">
+                            <option value="">Select Campus</option>
                             <option value="MNL">Manila</option>
                             <option value="QC">Quezon City</option>
                         </select>
@@ -146,25 +154,33 @@
                 <div class="f">
                     <label class="lbl">EMPLOYEE ID *</label>
                     <div class="iw no-icon">
-                        <input type="text" name="school_id">
+                        <input type="text" name="school_id" id="manager_id">
                     </div>
                 </div>
 
                 <div class="f">
                     <label class="lbl">SCHOOL EMAIL *</label>
                     <div class="iw no-icon">
-                        <input type="email" name="email">
+                        <input type="email" name="email" id="manager_email">
                     </div>
                 </div>
 
                 <div class="f">
                     <label class="lbl">DEPARTMENT *</label>
                     <div class="iw no-icon">
-                        <select name="department">
-                            <option value="">Select Dept</option>
-                            <option>CCS</option>
-                            <option>COE</option>
+                        <select name="department" id="manager_department">
+                            <option value="">Select Department</option>
+                            <option value="CCS">College of Computer Studies</option>
+                            <option value="COE">College of Engineering</option>
                         </select>
+                    </div>
+                </div>
+
+                <div class="f">
+                    <label class="lbl">PASSWORD *</label>
+                    <div class="iw">
+                        <i class="fa-solid fa-lock ico"></i>
+                        <input type="password" name="password" id="manager_password" placeholder="Enter your password">
                     </div>
                 </div>
 
@@ -178,22 +194,22 @@
                 <div class="f">
                     <label class="lbl">LAST NAME *</label>
                     <div class="iw no-icon">
-                        <input type="text" name="last_name">
+                        <input type="text" name="last_name" id="admin_last_name">
                     </div>
                 </div>
 
                 <div class="f">
                     <label class="lbl">FIRST NAME *</label>
                     <div class="iw no-icon">
-                        <input type="text" name="first_name">
+                        <input type="text" name="first_name" id="admin_first_name">
                     </div>
                 </div>
 
                 <div class="f">
                     <label class="lbl">CAMPUS *</label>
                     <div class="iw no-icon">
-                        <select name="campus">
-                            <option value="">Select</option>
+                        <select name="campus" id="admin_campus">
+                            <option value="">Select Campus</option>
                             <option value="MNL">Manila</option>
                             <option value="QC">Quezon City</option>
                         </select>
@@ -203,14 +219,22 @@
                 <div class="f">
                     <label class="lbl">EMPLOYEE ID *</label>
                     <div class="iw no-icon">
-                        <input type="text" name="school_id">
+                        <input type="text" name="school_id" id="admin_id">
                     </div>
                 </div>
 
                 <div class="f s2">
                     <label class="lbl">SCHOOL EMAIL *</label>
                     <div class="iw no-icon">
-                        <input type="email" name="email">
+                        <input type="email" name="email" id="admin_email">
+                    </div>
+                </div>
+
+                <div class="f">
+                    <label class="lbl">PASSWORD *</label>
+                    <div class="iw">
+                        <i class="fa-solid fa-lock ico"></i>
+                        <input type="password" name="password" id="admin_password" placeholder="Enter your password">
                     </div>
                 </div>
 
@@ -218,10 +242,14 @@
         </div>
 
         <button type="submit" class="btn btn-y">
-            VERIFY AND CONTINUE
+            CREATE ACCOUNT
         </button>
 
     </form>
+
+    <div class="links">
+        <a href="login.jsp">Already have an account? Sign In</a>
+    </div>
 
 </div>
 
@@ -233,6 +261,27 @@ function setRole(role){
         document.getElementById("tab-"+r).classList.toggle("on", r===role);
         document.getElementById("fields-"+r).style.display = r===role ? "" : "none";
     });
+}
+
+function validateForm() {
+    const role = document.getElementById("selectedRole").value;
+    const firstName = document.querySelector(`#${role}_first_name`).value.trim();
+    const lastName = document.querySelector(`#${role}_last_name`).value.trim();
+    const email = document.querySelector(`#${role}_email`).value.trim();
+    const password = document.querySelector(`#${role}_password`).value.trim();
+
+    if(!firstName || !lastName || !email || !password) {
+        alert("Please fill in all required fields");
+        return false;
+    }
+
+    if(password.length < 6) {
+        alert("Password must be at least 6 characters");
+        return false;
+    }
+
+    console.log("Form validated. Submitting...");
+    return true;
 }
 </script>
 
